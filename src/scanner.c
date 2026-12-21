@@ -1,5 +1,6 @@
 #include "scanner.h"
 #include <stdbool.h>
+#include <string.h>
 
 struct Scanner scanner;
 
@@ -9,20 +10,6 @@ void scanInit(const char *src)
 		.cur = src,
 		.start = src,
 	};
-}
-
-static void skipWhiteSpace()
-{
-	while (1) {
-		switch (*scanner.cur) {
-		case ' ':
-		case '\n':
-			scanner.cur++;
-			break;
-		default:
-			return;
-		}
-	}
 }
 
 struct Token makeToken(enum TokenType type)
@@ -54,16 +41,63 @@ bool is_numeric(char c)
 	return c >= '0' && c <= '9';
 }
 
+bool is_whitespace(char c)
+{
+	switch (c) {
+	case ' ':
+	case '\n':
+		return true;
+	default:
+		return false;
+	}
+}
+
+static void skipWhiteSpace()
+{
+	while (is_whitespace(*scanner.cur))
+		scanner.cur++;
+}
+
+static bool check_kw(int start, int len, const char *c)
+{
+	return scanner.cur - scanner.start - start == len &&
+	       memcmp(scanner.start + start, c, len) == 0;
+}
+
+enum TokenType identifier_type()
+{
+  // The simplest of simple trie
+	switch (*scanner.start) {
+	case 'i':
+		return check_kw(1, 1, "f") ? TOKEN_IF : TOKEN_IDENTIFIER;
+	case 'e':
+		return check_kw(1, 3, "lse") ? TOKEN_ELSE : TOKEN_IDENTIFIER;
+	case 'w':
+		return check_kw(1, 4, "hile") ? TOKEN_WHILE : TOKEN_IDENTIFIER;
+	case 'f':
+		return check_kw(1, 2, "or") ? TOKEN_FOR : TOKEN_IDENTIFIER;
+	case 'p':
+		return check_kw(1, 4, "rint") ? TOKEN_PRINT : TOKEN_IDENTIFIER;
+	default:
+		return TOKEN_IDENTIFIER;
+	}
+}
+
 struct Token identifier()
 {
 	char c;
 	while (true) {
-		c = *scanner.cur++;
+		c = *scanner.cur;
+		if (is_whitespace(c))
+			break;
+
 		if (!is_alpha(c) && !is_numeric(c)) {
 			return makeToken(TOKEN_ERROR);
 		}
+    scanner.cur++;
+
 	}
-	return makeToken(TOKEN_IDENTIFIER);
+	return makeToken(identifier_type());
 }
 
 struct Token string()

@@ -19,6 +19,8 @@ void interactive()
 			token = scan();
 			if (token.type == TOKEN_EOF)
 				break;
+			if (token.type == TOKEN_IDENTIFIER)
+				printf("(id)");
 			if (token.type == TOKEN_ERROR)
 				printf("(?)");
 			printf("%.*s ", token.len, token.start);
