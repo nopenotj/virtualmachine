@@ -10,6 +10,10 @@ clean:
 debug: clox
 	gdb ./clox
 
+format:
+	clang-format -i src/*.c src/*.h
+
+
 
 compile_commands.json: makefile
 	bear -- make clox

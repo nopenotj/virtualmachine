@@ -3,123 +3,138 @@
 
 struct Scanner scanner;
 
-void scanInit(const char* src){
-  scanner = (struct Scanner) {
-    .cur = src,
-    .start = src,
-  };
+void scanInit(const char *src)
+{
+	scanner = (struct Scanner){
+		.cur = src,
+		.start = src,
+	};
 }
 
-static void skipWhiteSpace() {
-  while(1) {
-    switch(*scanner.cur) {
-      case ' ':
-      case '\n':
-        scanner.cur++;
-        break;
-      default:
-        return;
-    }
-  }
+static void skipWhiteSpace()
+{
+	while (1) {
+		switch (*scanner.cur) {
+		case ' ':
+		case '\n':
+			scanner.cur++;
+			break;
+		default:
+			return;
+		}
+	}
 }
 
-struct Token makeToken(enum TokenType type) {
-  return (struct Token) { .start = scanner.start, .len = scanner.cur - scanner.start, .type = type };
+struct Token makeToken(enum TokenType type)
+{
+	return (struct Token){.start = scanner.start,
+			      .len = scanner.cur - scanner.start,
+			      .type = type};
 }
 
-bool match(char c) {
-  if(*scanner.cur != c) return false;
-  scanner.cur++;
-  return true;
+bool match(char c)
+{
+	if (*scanner.cur != c)
+		return false;
+	scanner.cur++;
+	return true;
 }
 
-bool is_alpha(char c) {
-  if(c >= 'a' && c <= 'z') return true;
-  if(c >= 'A' && c <= 'Z') return true;
-  return false;
+bool is_alpha(char c)
+{
+	if (c >= 'a' && c <= 'z')
+		return true;
+	if (c >= 'A' && c <= 'Z')
+		return true;
+	return false;
 }
 
-bool is_numeric(char c) {
-  return c >= '0' && c <= '9';
+bool is_numeric(char c)
+{
+	return c >= '0' && c <= '9';
 }
 
-struct Token identifier(){
-  char c;
-  while(true) {
-    c = *scanner.cur++;
-    if(!is_alpha(c) && !is_numeric(c)) {
-      return makeToken(TOKEN_ERROR);
-    }
-  }
-  return makeToken(TOKEN_IDENTIFIER);
+struct Token identifier()
+{
+	char c;
+	while (true) {
+		c = *scanner.cur++;
+		if (!is_alpha(c) && !is_numeric(c)) {
+			return makeToken(TOKEN_ERROR);
+		}
+	}
+	return makeToken(TOKEN_IDENTIFIER);
 }
 
-struct Token string(){
-  while(true) {
-    switch(*scanner.cur++) {
-      case '"': 
-        return makeToken(TOKEN_STRING);
-      case '\0': 
-        return makeToken(TOKEN_ERROR);
-    }
-  }
+struct Token string()
+{
+	while (true) {
+		switch (*scanner.cur++) {
+		case '"':
+			return makeToken(TOKEN_STRING);
+		case '\0':
+			return makeToken(TOKEN_ERROR);
+		}
+	}
 }
 
-struct Token number(){
-  while(is_numeric(*scanner.cur)) scanner.cur++;
-  return makeToken(TOKEN_NUMBER);
+struct Token number()
+{
+	while (is_numeric(*scanner.cur))
+		scanner.cur++;
+	return makeToken(TOKEN_NUMBER);
 }
 
-struct Token scan(){
-  skipWhiteSpace();
-  scanner.start = scanner.cur;
+struct Token scan()
+{
+	skipWhiteSpace();
+	scanner.start = scanner.cur;
 
-  if(is_alpha(*scanner.cur)) return identifier();
-  if(is_numeric(*scanner.cur)) return number();
+	if (is_alpha(*scanner.cur))
+		return identifier();
+	if (is_numeric(*scanner.cur))
+		return number();
 
-  switch(*scanner.cur++) {
-    // Single char tokens
-    case '\0':
-      return makeToken(TOKEN_EOF);
-    case '(':
-      return makeToken(TOKEN_LEFT_PAREN);
-    case ')':
-      return makeToken(TOKEN_RIGHT_PAREN);
-    case '{':
-      return makeToken(TOKEN_LEFT_CURLY_PAREN);
-    case '}':
-      return makeToken(TOKEN_RIGHT_CURLY_PAREN);
-    case '*':
-      return makeToken(TOKEN_STAR);
-    case '/':
-      return makeToken(TOKEN_FORWARD_SLASH);
-    case '=':
-      return makeToken(TOKEN_EQ);
-    case '-':
-      return makeToken(TOKEN_MINUS);
-    case '+':
-      return makeToken(TOKEN_PLUS);
-    case '.':
-      return makeToken(TOKEN_DOT);
-    case '"':
-      return string();
+	switch (*scanner.cur++) {
+	// Single char tokens
+	case '\0':
+		return makeToken(TOKEN_EOF);
+	case '(':
+		return makeToken(TOKEN_LEFT_PAREN);
+	case ')':
+		return makeToken(TOKEN_RIGHT_PAREN);
+	case '{':
+		return makeToken(TOKEN_LEFT_CURLY_PAREN);
+	case '}':
+		return makeToken(TOKEN_RIGHT_CURLY_PAREN);
+	case '*':
+		return makeToken(TOKEN_STAR);
+	case '/':
+		return makeToken(TOKEN_FORWARD_SLASH);
+	case '=':
+		return makeToken(TOKEN_EQ);
+	case '-':
+		return makeToken(TOKEN_MINUS);
+	case '+':
+		return makeToken(TOKEN_PLUS);
+	case '.':
+		return makeToken(TOKEN_DOT);
+	case '"':
+		return string();
 
-    // Double character tokens
-    case '!':
-      return makeToken(match('=') ? TOKEN_NOT_EQ : TOKEN_NOT);
-    case '>':
-      return makeToken(match('=') ? TOKEN_GTE : TOKEN_GT);
-    case '<':
-      return makeToken(match('=') ? TOKEN_LTE : TOKEN_LT);
-    case '&':
-      return makeToken(match('&') ? TOKEN_AND : TOKEN_ERROR);
-    case '|':
-      return makeToken(match('|') ? TOKEN_OR : TOKEN_ERROR);
+	// Double character tokens
+	case '!':
+		return makeToken(match('=') ? TOKEN_NOT_EQ : TOKEN_NOT);
+	case '>':
+		return makeToken(match('=') ? TOKEN_GTE : TOKEN_GT);
+	case '<':
+		return makeToken(match('=') ? TOKEN_LTE : TOKEN_LT);
+	case '&':
+		return makeToken(match('&') ? TOKEN_AND : TOKEN_ERROR);
+	case '|':
+		return makeToken(match('|') ? TOKEN_OR : TOKEN_ERROR);
 
-    default:
-      return makeToken(TOKEN_ERROR);
-
-  };
+	default:
+		return makeToken(TOKEN_ERROR);
+	};
 }
-
-
