@@ -5,6 +5,13 @@
 enum op_codes {
 	OP_RETURN,
 	OP_CONSTANT,
+  OP_PRINT,
+
+  // Binary Operators
+	OP_ADD,
+	OP_SUBTRACT,
+	OP_MULTIPLY,
+	OP_DIVIDE,
 };
 
 struct chunk {
