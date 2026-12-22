@@ -5,9 +5,9 @@
 enum op_codes {
 	OP_RETURN,
 	OP_CONSTANT,
-  OP_PRINT,
+	OP_PRINT,
 
-  // Binary Operators
+	// Binary Operators
 	OP_ADD,
 	OP_SUBTRACT,
 	OP_MULTIPLY,

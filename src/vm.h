@@ -3,16 +3,16 @@
 #include <stddef.h>
 
 struct Vm {
-  struct chunk *chunk;
-  uint8_t *ip;
+	struct chunk *chunk;
+	uint8_t *ip;
 
-  Value stack[1024];
-  Value *sp;
+	Value stack[1024];
+	Value *sp;
 };
 
 enum InterpretResult {
-  INTERPRET_OK,
-  INTERPRET_ERROR,
+	INTERPRET_OK,
+	INTERPRET_ERROR,
 };
 
 extern struct Vm vm;

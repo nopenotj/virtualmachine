@@ -66,7 +66,7 @@ static bool check_kw(int start, int len, const char *c)
 
 enum TokenType identifier_type()
 {
-  // The simplest of simple trie
+	// The simplest of simple trie
 	switch (*scanner.start) {
 	case 'i':
 		return check_kw(1, 1, "f") ? TOKEN_IF : TOKEN_IDENTIFIER;
@@ -94,8 +94,7 @@ struct Token identifier()
 		if (!is_alpha(c) && !is_numeric(c)) {
 			return makeToken(TOKEN_ERROR);
 		}
-    scanner.cur++;
-
+		scanner.cur++;
 	}
 	return makeToken(identifier_type());
 }
