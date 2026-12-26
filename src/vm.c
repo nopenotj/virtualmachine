@@ -34,6 +34,9 @@ enum InterpretResult interpret(struct chunk *chunk)
 		case OP_DIVIDE:
 			BINARY_OP(/);
 			break;
+    case OP_NEGATE:
+      push(-pop());
+      break;
 		case OP_CONSTANT:
 			push(vm.chunk->constants.values[*++vm.ip]);
 			break;

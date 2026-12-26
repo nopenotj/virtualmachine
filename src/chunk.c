@@ -7,6 +7,7 @@ void init_chunk(struct chunk *c)
 	c->capacity = 0;
 	c->size = 0;
 	c->code = NULL;
+	c->line = NULL;
 
 	init_valuearray(&c->constants);
 }

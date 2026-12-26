@@ -52,6 +52,7 @@ struct Token {
 	const char *start;
 	int len;
 	enum TokenType type;
+  int line;
 };
 extern struct Scanner scanner;
 

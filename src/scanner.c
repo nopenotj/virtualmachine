@@ -111,7 +111,7 @@ struct Token string()
 	}
 }
 
-struct Token number()
+static struct Token number()
 {
 	while (is_numeric(*scanner.cur))
 		scanner.cur++;

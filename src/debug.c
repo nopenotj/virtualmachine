@@ -22,9 +22,11 @@ size_t disassemble_instruction(struct chunk *c, size_t off)
 	enum op_codes op = c->code[off++];
 
 	switch (op) {
-	case OP_RETURN:
-		printf("OP_RETURN\n");
-		return off;
+	case OP_RETURN: printf("OP_RETURN\n"); return off;
+	case OP_MULTIPLY: printf("OP_MULTIPLY\n"); return off;
+	case OP_ADD: printf("OP_ADD\n"); return off;
+	case OP_DIVIDE: printf("OP_DIVIDE\n"); return off;
+	case OP_SUBTRACT: printf("OP_SUBTRACT\n"); return off;
 	case OP_CONSTANT:
 		printf("%-16s %d '%g'\n", "OP_CONSTANT", c->code[off],
 		       c->constants.values[c->code[off]]);

@@ -1,7 +1,10 @@
-#include "scanner.h"
+#include "chunk.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include "compiler.h"
+#include "debug.h"
+#include "vm.h"
 
 void usage(const char *prg_name)
 {
@@ -10,22 +13,20 @@ void usage(const char *prg_name)
 
 void interactive()
 {
+  initVm();
 	char buf[1024];
 	printf("> ");
 	while (fgets(buf, sizeof(buf), stdin) != NULL) {
-		scanInit(buf);
-		struct Token token;
-		for (;;) {
-			token = scan();
-			if (token.type == TOKEN_EOF)
-				break;
-			if (token.type == TOKEN_IDENTIFIER)
-				printf("(id)");
-			if (token.type == TOKEN_ERROR)
-				printf("(?)");
-			printf("%.*s ", token.len, token.start);
-		}
+    struct chunk chunk;
+    init_chunk(&chunk);
+    compile(buf, &chunk);
 
+    // DEBUGGIN STMTS
+    disassemble_chunk(&chunk, "DISSEMBLY");
+    interpret(&chunk);
+    printf("%g", *(vm.sp - 1));
+
+    // Next prompt
 		printf("\n> ");
 	};
 	printf("\nExiting..\n");

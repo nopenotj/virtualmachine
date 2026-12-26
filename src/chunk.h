@@ -7,6 +7,8 @@ enum op_codes {
 	OP_CONSTANT,
 	OP_PRINT,
 
+  OP_NEGATE,
+
 	// Binary Operators
 	OP_ADD,
 	OP_SUBTRACT,
